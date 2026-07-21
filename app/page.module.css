@@ -1,0 +1,684 @@
+/* ==========================================================
+   GLOBAL LAYOUT
+========================================================== */
+
+.main{
+    width:100%;
+    min-height:100vh;
+    background:#0a0705;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+.sectionInner{
+    width:100%;
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 clamp(1.5rem,4vw,3rem);
+}
+
+.aboutSection,
+.skillsSection,
+.experienceSection,
+.projectsSection,
+.certSection,
+.educationSection{
+    position:relative;
+    padding:8rem 0;
+    background:#0a0705;
+}
+
+.aboutSection{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.aboutInner{
+    width:100%;
+    max-width:900px;
+    margin:0 auto;
+    text-align:center;
+    padding:0 clamp(1.5rem,4vw,3rem);
+}
+
+/* ==========================================================
+   SHARED TYPOGRAPHY
+========================================================== */
+
+.sectionTag{
+    display:inline-block;
+    margin-bottom:1rem;
+    color:#ffb347;
+    text-transform:uppercase;
+    letter-spacing:.28rem;
+    font-size:.75rem;
+    font-weight:600;
+}
+
+.sectionTitle,
+.sectionTitleLeft{
+    font-size:clamp(2.4rem,5vw,4rem);
+    line-height:1.15;
+    font-weight:700;
+    color:#fff;
+    margin-bottom:2rem;
+}
+
+.sectionTitleLeft{
+    text-align:left;
+}
+
+.highlight{
+    background:linear-gradient(135deg,#ffb347,#ff8c42);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+}
+
+.sectionText{
+    max-width:760px;
+    margin:0 auto 1.5rem;
+    color:rgba(255,240,220,.72);
+    font-size:1.05rem;
+    line-height:1.9;
+}
+
+.sectionGoal{
+    margin:3rem auto;
+    max-width:760px;
+    padding:1.8rem;
+    border:1px solid rgba(255,140,66,.15);
+    border-radius:18px;
+    background:rgba(255,255,255,.03);
+    color:rgba(255,240,220,.82);
+    line-height:1.9;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+/* ==========================================================
+   CONTACT
+========================================================== */
+
+.contactRow{
+    display:flex;
+    justify-content:center;
+    gap:1rem;
+    flex-wrap:wrap;
+    margin-top:3rem;
+}
+
+.contactBtn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:.6rem;
+    padding:.9rem 1.5rem;
+    text-decoration:none;
+    color:#fff;
+    border-radius:14px;
+    border:1px solid rgba(255,140,66,.18);
+    background:rgba(255,255,255,.04);
+    transition:.35s ease;
+}
+
+.contactBtn:hover{
+    transform:translateY(-5px);
+    border-color:#ff8c42;
+    box-shadow:0 10px 35px rgba(255,140,66,.18);
+}
+
+/* ==========================================================
+   SKILLS
+========================================================== */
+
+.skillsGrid{
+    margin-top:4rem;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:1.8rem;
+}
+
+.skillChip{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,140,66,.10);
+    border-radius:22px;
+    padding:2rem;
+    transition:.35s ease;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+.skillChip:hover{
+    transform:translateY(-8px);
+    border-color:#ff8c42;
+    box-shadow:
+    0 20px 40px rgba(255,140,66,.12);
+}
+
+.skillCat{
+    display:block;
+    margin-bottom:1rem;
+    color:#ffb347;
+    font-size:.72rem;
+    letter-spacing:.18rem;
+    text-transform:uppercase;
+    font-weight:600;
+}
+
+.skillLabel{
+    color:#fff;
+    font-size:1rem;
+    line-height:1.7;
+    font-weight:500;
+}
+
+
+/* ==========================================================
+   EXPERIENCE
+========================================================== */
+
+.timeline{
+    margin-top:4rem;
+    display:flex;
+    flex-direction:column;
+    gap:2rem;
+}
+
+.timelineItem{
+    padding:2rem;
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,140,66,.10);
+    border-radius:24px;
+    transition:.35s ease;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+.timelineItem:hover{
+    transform:translateY(-6px);
+    border-color:#ff8c42;
+    box-shadow:
+    0 20px 40px rgba(255,140,66,.12);
+}
+
+.timelineHeader{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:2rem;
+    flex-wrap:wrap;
+    margin-bottom:1.5rem;
+}
+
+.timelineCompany{
+    display:block;
+    color:#ffb347;
+    text-transform:uppercase;
+    letter-spacing:.16rem;
+    font-size:.72rem;
+    margin-bottom:.6rem;
+}
+
+.timelineRole{
+    font-size:1.4rem;
+    color:#fff;
+    font-weight:600;
+}
+
+.timelineDate{
+    color:#bdbdbd;
+    white-space:nowrap;
+    font-size:.95rem;
+}
+
+.timelineBullets{
+    padding-left:1.2rem;
+    color:rgba(255,240,220,.72);
+    line-height:1.9;
+}
+
+.timelineBullets li{
+    margin-bottom:.9rem;
+}
+
+/* ==========================================================
+   PROJECTS
+========================================================== */
+
+.projectsGrid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:2rem;
+    margin-top:4rem;
+}
+
+.projectCard{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    min-height:320px;
+    padding:2rem;
+    border-radius:24px;
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,140,66,.10);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    transition:.35s ease;
+}
+
+.projectCard:hover{
+    transform:translateY(-8px);
+    border-color:#ff8c42;
+    box-shadow:0 25px 55px rgba(255,140,66,.15);
+}
+
+.projectEmoji{
+    font-size:2.5rem;
+    margin-bottom:1rem;
+}
+
+.projectTitle{
+    font-size:1.45rem;
+    font-weight:700;
+    color:#fff;
+    margin-bottom:1rem;
+}
+
+.projectDesc{
+    color:rgba(255,240,220,.72);
+    line-height:1.8;
+}
+
+.projectLink,
+.projectLinkMuted{
+    margin-top:2rem;
+    display:inline-flex;
+    align-items:center;
+    width:max-content;
+    text-decoration:none;
+    color:#ffb347;
+    font-weight:600;
+    transition:.3s;
+}
+
+.projectLink:hover{
+    color:#fff;
+}
+
+.projectLinkMuted{
+    color:#999;
+}
+
+
+/* ==========================================================
+   CERTIFICATIONS
+========================================================== */
+
+.certGrid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(360px,1fr));
+    gap:1.5rem;
+    margin-top:4rem;
+}
+
+.certCard{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:1rem;
+    padding:1.5rem;
+    border-radius:18px;
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,140,66,.10);
+    transition:.35s ease;
+}
+
+.certCard:hover{
+    transform:translateY(-5px);
+    border-color:#ff8c42;
+    box-shadow:0 20px 45px rgba(255,140,66,.12);
+}
+
+.certName{
+    color:white;
+    font-size:1.08rem;
+    margin-bottom:.35rem;
+}
+
+.certIssuer{
+    color:#bfbfbf;
+    font-size:.92rem;
+}
+
+.certBtn{
+    padding:.7rem 1.2rem;
+    border-radius:12px;
+    background:#ff8c42;
+    color:#111;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.certBtn:hover{
+    background:#ffb347;
+}
+
+/* ==========================================================
+   EDUCATION
+========================================================== */
+
+.eduCard{
+
+    margin-top:4rem;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:2rem;
+
+    flex-wrap:wrap;
+
+    padding:2rem;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,.03);
+
+    border:1px solid rgba(255,140,66,.10);
+
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+
+    transition:.35s;
+
+}
+
+.eduCard:hover{
+
+    transform:translateY(-6px);
+
+    border-color:#ff8c42;
+
+    box-shadow:0 20px 45px rgba(255,140,66,.12);
+
+}
+
+.eduLeft{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:.8rem;
+
+    flex:1;
+
+}
+
+.eduDegree{
+
+    font-size:1.6rem;
+
+    font-weight:700;
+
+    color:white;
+
+}
+
+.eduSpec{
+
+    color:#ffb347;
+
+    font-size:1rem;
+
+}
+
+.eduCollege{
+
+    color:#d6d6d6;
+
+}
+
+.eduInfo{
+
+    margin-top:1rem;
+
+    color:#bdbdbd;
+
+    line-height:1.8;
+
+    max-width:700px;
+
+}
+
+.eduBadge{
+
+    min-width:150px;
+
+    text-align:center;
+
+    padding:1.2rem;
+
+    border-radius:18px;
+
+    background:linear-gradient(135deg,#ff8c42,#ffb347);
+
+    color:#111;
+
+    font-weight:700;
+
+}
+
+.eduBadge span{
+
+    display:block;
+
+    font-size:.8rem;
+
+    text-transform:uppercase;
+
+    letter-spacing:.15rem;
+
+}
+
+.eduBadge strong{
+
+    font-size:2rem;
+
+}
+
+
+/* ==========================================================
+   FOOTER
+========================================================== */
+
+.footer{
+
+    margin-top:8rem;
+
+    padding:4rem 2rem;
+
+    border-top:1px solid rgba(255,140,66,.10);
+
+    background:#080605;
+
+}
+
+.footerContent{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:1rem;
+
+}
+
+.footerName{
+
+    font-size:2rem;
+
+    font-weight:700;
+
+}
+
+.footerRole{
+
+    color:#bcbcbc;
+
+}
+
+.footerLinks{
+
+    display:flex;
+
+    gap:1.5rem;
+
+    flex-wrap:wrap;
+
+}
+
+.footerLink{
+
+    text-decoration:none;
+
+    color:#ffb347;
+
+    transition:.3s;
+
+}
+
+.footerLink:hover{
+
+    color:white;
+
+}
+
+.footerCopy{
+
+    margin-top:1rem;
+
+    color:#8a8a8a;
+
+    text-align:center;
+
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media(max-width:992px){
+
+.timelineHeader{
+
+flex-direction:column;
+
+}
+
+.projectsGrid{
+
+grid-template-columns:1fr;
+
+}
+
+.skillsGrid{
+
+grid-template-columns:1fr 1fr;
+
+}
+
+.certGrid{
+
+grid-template-columns:1fr;
+
+}
+
+.eduCard{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+}
+
+.eduBadge{
+
+width:100%;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.sectionTitle,
+.sectionTitleLeft{
+
+font-size:2.4rem;
+
+}
+
+.skillsGrid{
+
+grid-template-columns:1fr;
+
+}
+
+.contactRow{
+
+flex-direction:column;
+
+}
+
+.contactBtn{
+
+width:100%;
+
+justify-content:center;
+
+}
+
+.footerLinks{
+
+justify-content:center;
+
+}
+
+}
+
+@media(max-width:500px){
+
+  .projectCard{
+
+  min-height:auto;
+
+  }
+
+  .timelineItem{
+
+  padding:1.4rem;
+
+  }
+
+  .eduCard{
+
+  padding:1.5rem;
+
+  }
+
+}
