@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://your-domain.com"), // Replace with your deployed portfolio URL
+  metadataBase: new URL("https://mathangi-babji-portfolio.vercel.app"),
 
   title: {
     default: "Mathangi Babji | Data Analyst Portfolio",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     title: "Mathangi Babji | Data Analyst Portfolio",
     description:
       "Explore my portfolio featuring Data Analytics, Business Intelligence, Python, SQL, Power BI, and Generative AI projects.",
-    url: "https://your-domain.com",
+    url: "https://mathangi-babji-portfolio.vercel.app",
     siteName: "Mathangi Babji Portfolio",
     locale: "en_US",
     type: "website",
