@@ -193,18 +193,20 @@ export default function VideoIntro({
             {role}
           </p>
 
-          <a href="#projects" className={styles.ctaPrimary}>
-            View Projects
-          </a>
+          <div className={styles.ctaRow}>
+            <a href="#projects" className={styles.ctaPrimary}>
+              View Projects
+            </a>
 
-          <a
-            href="https://drive.google.com/file/d/1WjuWyCIHebnl0WNdmu35UE0t9rPrYwQE/view?usp=sharing"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.ctaGhost}
-          >
-            Download Resume
-          </a>
+            <a
+              href="https://drive.google.com/file/d/1WjuWyCIHebnl0WNdmu35UE0t9rPrYwQE/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.ctaGhost}
+            >
+              Download Resume
+            </a>
+          </div>
         </div>
       </div>
 
