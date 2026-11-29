@@ -6,7 +6,7 @@ export default function Home() {
           <main className={styles.main}>
             <ClientHero />
 
-        {/* ── ABOUT ── */}
+          {/* ── ABOUT ── */}
           <section id="about" className={styles.aboutSection}>
         <div className={styles.aboutInner}>
           <span className={styles.sectionTag}>About Me</span>

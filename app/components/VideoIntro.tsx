@@ -198,8 +198,9 @@ export default function VideoIntro({
           </a>
 
           <a
-            href="/resume.pdf"
-            download
+            href="https://drive.google.com/file/d/1WjuWyCIHebnl0WNdmu35UE0t9rPrYwQE/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
             className={styles.ctaGhost}
           >
             Download Resume
