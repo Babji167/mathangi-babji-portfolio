@@ -31,6 +31,7 @@ export default function VideoIntro({
   const [isPlaying, setIsPlaying] = useState(true);
   const [showSoundHint, setShowSoundHint] = useState(true);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
 
   // GSAP entrance animations
   useEffect(() => {
@@ -122,12 +123,25 @@ export default function VideoIntro({
     }
   };
 
+  const handleMouseMove = (e: React.MouseEvent) => {
+    const rect = heroRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    setMousePos({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+    });
+  };
+
   const handleVideoLoad = () => {
     setIsLoaded(true);
   };
 
   return (
-    <section ref={heroRef} className={styles.hero}>
+    <section
+      ref={heroRef}
+      className={styles.hero}
+      onMouseMove={handleMouseMove}
+    >
 
       {/* Mesh gradient background field */}
       <div className={styles.meshGradient} />
@@ -156,6 +170,12 @@ export default function VideoIntro({
 
       {/* Soft glow instead of hard borders */}
       <div className={styles.softGlow} />
+
+      {/* Mouse-follow dynamic spotlight */}
+      <div
+        className={styles.mouseLight}
+        style={{ '--mx': `${mousePos.x}%`, '--my': `${mousePos.y}%` } as React.CSSProperties}
+      />
 
       {/* Cinematic gradient overlays */}
       <div className={styles.gradientLeft} />
@@ -189,7 +209,10 @@ export default function VideoIntro({
       {/* Hero content overlay */}
       <div ref={contentRef} className={styles.content}>
         <div className={styles.contentInner}>
-          <span ref={taglineRef} className={styles.tagline}>
+          <span
+            ref={taglineRef}
+            className={`${styles.tagline} ${styles.textScanner}`}
+          >
             {tagline}
           </span>
 

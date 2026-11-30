@@ -704,3 +704,97 @@ justify-content:center;
   }
 
 }
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 0.15s;
+}
+
+.reveal-delay-2 {
+  transition-delay: 0.3s;
+}
+
+.reveal-delay-3 {
+  transition-delay: 0.45s;
+}
+
+/* ── GRADIENT MESH CARD ── */
+.meshCard {
+  position: relative;
+  overflow: hidden;
+}
+
+.meshCard::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  z-index: 0;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 140, 66, 0.05),
+    rgba(110, 181, 255, 0.05),
+    rgba(255, 179, 71, 0.05),
+    rgba(255, 140, 66, 0.05)
+  );
+  animation: meshSpin 10s linear infinite;
+  pointer-events: none;
+}
+
+.meshCard > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes meshSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── TEXT SCANNER ── */
+.textScanner {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.textScanner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: scanLine 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes scanLine {
+  0% {
+    transform: translateX(-100%);
+  }
+  60% {
+    transform: translateX(120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}

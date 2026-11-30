@@ -1,19 +1,43 @@
+'use client';
+
+import { useEffect } from 'react';
+
 import ClientHero from './components/ClientHero';
 import styles from './page.module.css';
 
 export default function Home() {
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
+
         return (
           <main className={styles.main}>
             <ClientHero />
 
           {/* ── ABOUT ── */}
-          <section id="about" className={styles.aboutSection}>
+          <section id="about" className={`${styles.aboutSection} ${styles.reveal} ${styles['reveal-delay-1']}`}>
         <div className={styles.aboutInner}>
           <span className={styles.sectionTag}>About Me</span>
 
           <h2 className={styles.sectionTitle}>
-            Data Analyst <br />
-            <span className={styles.highlight}>Transforming Data into Meaningful Insights</span>
+            <div className={styles.textScanner}>
+              Data Analyst <br />
+              <span className={styles.highlight}>Transforming Data into Meaningful Insights</span>
+            </div>
           </h2>
 
           <p className={styles.sectionText}>
@@ -72,7 +96,7 @@ export default function Home() {
       </section>
 
       {/* ── SKILLS ── */}
-      <section id="skills" className={styles.skillsSection}>
+      <section id="skills" className={`${styles.skillsSection} ${styles.reveal} ${styles['reveal-delay-2']}`}>
         <div className={styles.sectionInner}>
           <span className={styles.sectionTag}>Technical Expertise</span>
 
@@ -141,7 +165,7 @@ export default function Home() {
       </section>
 
       {/* ── EXPERIENCE ── */}
-      <section id="experience" className={styles.experienceSection}>
+      <section id="experience" className={`${styles.experienceSection} ${styles.reveal} ${styles['reveal-delay-3']}`}>
         <div className={styles.sectionInner}>
           <span className={styles.sectionTag}>Experience</span>
 
@@ -255,18 +279,18 @@ export default function Home() {
       </section>
 
       {/* ── PROJECTS ── */}
-      <section id="projects" className={styles.projectsSection}>
+      <section id="projects" className={`${styles.projectsSection} ${styles.reveal} ${styles['reveal-delay-1']}`}>
         <div className={styles.sectionInner}>
           <span className={styles.sectionTag}>Projects</span>
 
           <h2 className={styles.sectionTitleLeft}>
-            Featured Projects
+            <div className={styles.textScanner}>Featured Projects</div>
           </h2>
 
           <div className={styles.projectsGrid}>
 
             {/*  Ecommerce-Sales-Customer-Analytics */}
-            <div className={styles.projectCard}>
+            <div className={`${styles.projectCard} ${styles.meshCard}`}>
               <div>
                 <div className={styles.projectEmoji}>🛒</div>
 
@@ -295,7 +319,7 @@ export default function Home() {
 
 
             {/*  supply-chain-delay-analysis */}
-            <div className={styles.projectCard}>
+            <div className={`${styles.projectCard} ${styles.meshCard}`}>
               <div>
                 <div className={styles.projectEmoji}>📦</div>
 
@@ -324,7 +348,7 @@ export default function Home() {
             </div>
 
             {/* AI-Adoption-Analysis */}
-            <div className={styles.projectCard}>
+            <div className={`${styles.projectCard} ${styles.meshCard}`}>
               <div>
                 <div className={styles.projectEmoji}>🤖</div>
 
@@ -357,12 +381,12 @@ export default function Home() {
       </section>
 
       {/* ── CERTIFICATIONS ── */}
-      <section id="certifications" className={styles.certSection}>
+      <section id="certifications" className={`${styles.certSection} ${styles.reveal} ${styles['reveal-delay-2']}`}>
         <div className={styles.sectionInner}>
           <span className={styles.sectionTag}>Certifications</span>
 
           <h2 className={styles.sectionTitleLeft}>
-            Professional Certifications & Industry Credentials
+            <div className={styles.textScanner}>Professional Certifications & Industry Credentials</div>
           </h2>
 
           <div className={styles.certGrid}>
@@ -427,7 +451,7 @@ export default function Home() {
                 url: "https://www.geeksforgeeks.org/certificate/bfd28a8307887cdef1b5eaba579269a9",
               },
             ].map(({ name, issuer, url }) => (
-              <div key={name} className={styles.certCard}>
+              <div key={name} className={`${styles.certCard} ${styles.meshCard}`}>
                 <div className={styles.certInfo}>
                   <h4 className={styles.certName}>{name}</h4>
                   <p className={styles.certIssuer}>{issuer}</p>
@@ -448,7 +472,7 @@ export default function Home() {
       </section>
 
       {/* ── EDUCATION ── */}
-      <section id="education" className={styles.educationSection}>
+      <section id="education" className={`${styles.educationSection} ${styles.reveal} ${styles['reveal-delay-3']}`}>
         <div className={styles.sectionInner}>
           <span className={styles.sectionTag}>Education</span>
 
@@ -487,7 +511,7 @@ export default function Home() {
         </div>
       </section>
       {/* ── FOOTER ── */}
-      <footer className={styles.footer}>
+      <footer className={`${styles.footer} ${styles.reveal} ${styles['reveal-delay-1']}`}>
         <div className={styles.footerContent}>
 
           <h3 className={styles.footerName}>
