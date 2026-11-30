@@ -64,12 +64,20 @@
 }
 
 .videoInnerShadow {
-  position: absolute;
-  inset: 0;
-  box-shadow: inset -80px 0 120px rgba(10, 7, 5, 0.6),
-              inset 0 -120px 140px rgba(10, 7, 5, 0.7),
-              inset 0 0 80px rgba(10, 7, 5, 0.3);
-  pointer-events: none;
+  display: none;
+}
+
+/* Video blends into background — no hard borders */
+.videoWrapper {
+  overflow: visible;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.video {
+  mix-blend-mode: screen;
+  border: none;
 }
 
 /* ─── CINEMATIC GRADIENT OVERLAYS ───────────────────────────────── */
@@ -167,6 +175,111 @@
   50%  { background-position: 20px -60px; }
   75%  { background-position: -30px -20px; }
   100% { background-position: 50px 10px; }
+}
+
+/* ── AMBIENT ORBS — floating colored blobs beyond blocks ──────────────── */
+.ambientOrbs {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.ambientOrb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.35;
+  will-change: transform;
+}
+
+.orb1 {
+  width: 420px;
+  height: 420px;
+  background: #ff8c42;
+  top: -120px;
+  left: -120px;
+  animation: floatOrb1 22s ease-in-out infinite;
+}
+
+.orb2 {
+  width: 320px;
+  height: 320px;
+  background: #6eb5ff;
+  bottom: -80px;
+  right: -80px;
+  animation: floatOrb2 26s ease-in-out infinite;
+}
+
+.orb3 {
+  width: 260px;
+  height: 260px;
+  background: #ffb347;
+  top: 35%;
+  left: 45%;
+  animation: floatOrb3 20s ease-in-out infinite;
+}
+
+@keyframes floatOrb1 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+  25% { transform: translate(70px, -50px) scale(1.1); opacity: 0.5; }
+  50% { transform: translate(-30px, 70px) scale(0.9); opacity: 0.3; }
+  75% { transform: translate(40px, 30px) scale(1.05); opacity: 0.45; }
+}
+
+@keyframes floatOrb2 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+  33% { transform: translate(-60px, 40px) scale(1.15); opacity: 0.5; }
+  66% { transform: translate(50px, -30px) scale(0.9); opacity: 0.3; }
+}
+
+@keyframes floatOrb3 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+  50% { transform: translate(50px, -40px) scale(1.05); opacity: 0.5; }
+}
+
+/* ── MESH GRADIENT — shifting background color field ─────────────────── */
+.meshGradient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.25;
+  background: linear-gradient(
+    45deg,
+    #0a0705,
+    #1a110c,
+    #0a0705,
+    #121824,
+    #0a0705
+  );
+  background-size: 400% 400%;
+  animation: meshMove 16s ease infinite;
+  pointer-events: none;
+}
+
+@keyframes meshMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── SOFT GLOW — subtle edge glow instead of hard borders ─────────────── */
+.softGlow {
+  position: absolute;
+  inset: -20px;
+  z-index: 2;
+  border-radius: 24px;
+  box-shadow: 0 0 60px rgba(255, 140, 66, 0.18),
+              0 0 120px rgba(255, 179, 71, 0.1);
+  pointer-events: none;
+  opacity: 0.7;
+  animation: glowPulse 6s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.02); }
 }
 
 /* ─── CONTENT OVERLAY ────────────────────────────────────────────── */

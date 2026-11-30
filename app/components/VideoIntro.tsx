@@ -129,6 +129,9 @@ export default function VideoIntro({
   return (
     <section ref={heroRef} className={styles.hero}>
 
+      {/* Mesh gradient background field */}
+      <div className={styles.meshGradient} />
+
       {/* Ambient blurred background video */}
       <div className={styles.bgVideoWrapper}>
         <video
@@ -143,6 +146,16 @@ export default function VideoIntro({
         />
         <div className={styles.bgVideoBloom} />
       </div>
+
+      {/* Ambient floating orbs */}
+      <div className={styles.ambientOrbs}>
+        <div className={`${styles.ambientOrb} ${styles.orb1}`} />
+        <div className={`${styles.ambientOrb} ${styles.orb2}`} />
+        <div className={`${styles.ambientOrb} ${styles.orb3}`} />
+      </div>
+
+      {/* Soft glow instead of hard borders */}
+      <div className={styles.softGlow} />
 
       {/* Cinematic gradient overlays */}
       <div className={styles.gradientLeft} />
