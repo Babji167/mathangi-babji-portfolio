@@ -1,43 +1,21 @@
 'use client';
 
-import { useEffect } from 'react';
-
 import ClientHero from './components/ClientHero';
 import styles from './page.module.css';
 
 export default function Home() {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
-
         return (
           <main className={styles.main}>
             <ClientHero />
 
           {/* ── ABOUT ── */}
-          <section id="about" className={`${styles.aboutSection} ${styles.reveal} ${styles['reveal-delay-1']}`}>
+          <section id="about" className={styles.aboutSection}>
         <div className={styles.aboutInner}>
           <span className={styles.sectionTag}>About Me</span>
 
           <h2 className={styles.sectionTitle}>
-            <div className={styles.textScanner}>
-              Data Analyst <br />
-              <span className={styles.highlight}>Transforming Data into Meaningful Insights</span>
-            </div>
+            Data Analyst <br />
+            <span className={styles.highlight}>Transforming Data into Meaningful Insights</span>
           </h2>
 
           <p className={styles.sectionText}>
@@ -96,7 +74,7 @@ export default function Home() {
       </section>
 
       {/* ── SKILLS ── */}
-      <section id="skills" className={`${styles.skillsSection} ${styles.reveal} ${styles['reveal-delay-2']}`}>
+      <section id="skills" className={styles.skillsSection}>
         <div className={styles.sectionInner}>
           <span className={styles.sectionTag}>Technical Expertise</span>
 
@@ -165,7 +143,7 @@ export default function Home() {
       </section>
 
       {/* ── EXPERIENCE ── */}
-      <section id="experience" className={`${styles.experienceSection} ${styles.reveal} ${styles['reveal-delay-3']}`}>
+      <section id="experience" className={styles.experienceSection}>
         <div className={styles.sectionInner}>
           <span className={styles.sectionTag}>Experience</span>
 
@@ -279,12 +257,12 @@ export default function Home() {
       </section>
 
       {/* ── PROJECTS ── */}
-      <section id="projects" className={`${styles.projectsSection} ${styles.reveal} ${styles['reveal-delay-1']}`}>
+      <section id="projects" className={styles.projectsSection}>
         <div className={styles.sectionInner}>
           <span className={styles.sectionTag}>Projects</span>
 
           <h2 className={styles.sectionTitleLeft}>
-            <div className={styles.textScanner}>Featured Projects</div>
+            Featured Projects
           </h2>
 
           <div className={styles.projectsGrid}>
@@ -381,12 +359,12 @@ export default function Home() {
       </section>
 
       {/* ── CERTIFICATIONS ── */}
-      <section id="certifications" className={`${styles.certSection} ${styles.reveal} ${styles['reveal-delay-2']}`}>
+      <section id="certifications" className={styles.certSection}>
         <div className={styles.sectionInner}>
           <span className={styles.sectionTag}>Certifications</span>
 
           <h2 className={styles.sectionTitleLeft}>
-            <div className={styles.textScanner}>Professional Certifications & Industry Credentials</div>
+            Professional Certifications & Industry Credentials
           </h2>
 
           <div className={styles.certGrid}>
@@ -472,7 +450,7 @@ export default function Home() {
       </section>
 
       {/* ── EDUCATION ── */}
-      <section id="education" className={`${styles.educationSection} ${styles.reveal} ${styles['reveal-delay-3']}`}>
+      <section id="education" className={styles.educationSection}>
         <div className={styles.sectionInner}>
           <span className={styles.sectionTag}>Education</span>
 
@@ -511,7 +489,7 @@ export default function Home() {
         </div>
       </section>
       {/* ── FOOTER ── */}
-      <footer className={`${styles.footer} ${styles.reveal} ${styles['reveal-delay-1']}`}>
+      <footer className={styles.footer}>
         <div className={styles.footerContent}>
 
           <h3 className={styles.footerName}>
